@@ -1,0 +1,19 @@
+{
+  "name": "sample-taskboard",
+  "version": "0.1.0",
+  "description": "A tiny task API used as the sample repository for the team-skills-builder hands-on",
+  "main": "index.js",
+  "license": "MIT",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test test/*.test.js",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 --test-coverage-exclude=test/** test/*.test.js",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0",
+    "neostandard": "^0.12.0"
+  }
+}
