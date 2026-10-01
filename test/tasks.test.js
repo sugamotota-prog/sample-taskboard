@@ -1,0 +1,17 @@
+'use strict'
+
+const { test } = require('node:test')
+const assert = require('node:assert/strict')
+const { createStore } = require('../lib/tasks')
+
+test('create assigns increasing ids', () => {
+  const store = createStore()
+  assert.equal(store.create({ title: 'a' }).id, 1)
+  assert.equal(store.create({ title: 'b' }).id, 2)
+})
+
+test('list returns created tasks', () => {
+  const store = createStore()
+  store.create({ title: 'a' })
+  assert.equal(store.list().length, 1)
+})
