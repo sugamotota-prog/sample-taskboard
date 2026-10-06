@@ -15,3 +15,8 @@ test('list returns created tasks', () => {
   store.create({ title: 'a' })
   assert.equal(store.list().length, 1)
 })
+
+test('get throws TASK_NOT_FOUND for unknown ids', () => {
+  const store = createStore()
+  assert.throws(() => store.get(42), { code: 'TASK_NOT_FOUND' })
+})
