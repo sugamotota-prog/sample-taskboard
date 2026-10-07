@@ -40,3 +40,16 @@ test('unexpected errors return 500 without details', async (t) => {
   assert.equal(res.status, 500)
   assert.deepEqual(await res.json(), { error: 'INTERNAL' })
 })
+
+test('GET /tasks/:id returns 404 for unknown ids', async (t) => {
+  const request = await start(t)
+  const res = await request('GET', '/tasks/9')
+  assert.equal(res.status, 404)
+  assert.equal(res.body.error, 'TASK_NOT_FOUND')
+})
+
+test('GET /tasks/:id returns the task', async (t) => {
+  const request = await start(t)
+  await request('POST', '/tasks', { title: 'a' })
+  assert.equal((await request('GET', '/tasks/1')).body.title, 'a')
+})
