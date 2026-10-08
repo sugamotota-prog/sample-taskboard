@@ -53,3 +53,10 @@ test('GET /tasks/:id returns the task', async (t) => {
   await request('POST', '/tasks', { title: 'a' })
   assert.equal((await request('GET', '/tasks/1')).body.title, 'a')
 })
+
+test('PATCH /tasks/:id marks a task as done', async (t) => {
+  const request = await start(t)
+  await request('POST', '/tasks', { title: 'a' })
+  const res = await request('PATCH', '/tasks/1', { done: true })
+  assert.equal(res.body.done, true)
+})
