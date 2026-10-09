@@ -20,3 +20,9 @@ test('get throws TASK_NOT_FOUND for unknown ids', () => {
   const store = createStore()
   assert.throws(() => store.get(42), { code: 'TASK_NOT_FOUND' })
 })
+
+test('update merges changes', () => {
+  const store = createStore()
+  const task = store.create({ title: 'a' })
+  assert.equal(store.update(task.id, { done: true }).done, true)
+})
