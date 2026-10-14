@@ -62,3 +62,9 @@ test('PATCH /tasks/:id marks a task as done and renames it', async (t) => {
   assert.equal(res.body.title, 'b')
   assert.equal((await request('PATCH', '/tasks/1', {})).status, 200)
 })
+
+test('DELETE /tasks/:id returns 204', async (t) => {
+  const request = await start(t)
+  await request('POST', '/tasks', { title: 'a' })
+  assert.equal((await request('DELETE', '/tasks/1')).status, 204)
+})
