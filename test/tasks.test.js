@@ -26,3 +26,10 @@ test('update merges changes', () => {
   const task = store.create({ title: 'a' })
   assert.equal(store.update(task.id, { done: true }).done, true)
 })
+
+test('remove deletes the task', () => {
+  const store = createStore()
+  const task = store.create({ title: 'a' })
+  store.remove(task.id)
+  assert.equal(store.list().length, 0)
+})
