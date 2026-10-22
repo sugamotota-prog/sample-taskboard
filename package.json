@@ -1,6 +1,6 @@
 {
   "name": "sample-taskboard",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A tiny task API used as the sample repository for the team-skills-builder hands-on",
   "main": "index.js",
   "license": "MIT",
