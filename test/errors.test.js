@@ -5,7 +5,7 @@ const assert = require('node:assert/strict')
 const { codes } = require('../lib/errors')
 
 // Bump this number when you add an error code, and document the code in docs/api.md.
-const expectedErrors = 3
+const expectedErrors = 4
 
 test('the number of error codes is pinned', () => {
   assert.equal(Object.keys(codes).length, expectedErrors)

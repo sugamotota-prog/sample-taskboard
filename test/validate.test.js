@@ -14,3 +14,10 @@ test('validateTitle trims whitespace', () => {
   assert.equal(v.validateTitle('  hello  '), 'hello')
   assert.throws(() => v.validateTitle('   '), { code: 'INVALID_TITLE' })
 })
+
+test('validateTags dedupes and limits tags', () => {
+  assert.deepEqual(v.validateTags(undefined), [])
+  assert.deepEqual(v.validateTags(['a', 'a', 'b']), ['a', 'b'])
+  assert.throws(() => v.validateTags(['1', '2', '3', '4', '5', '6']), { code: 'INVALID_TAGS' })
+  assert.throws(() => v.validateTags('a'), { code: 'INVALID_TAGS' })
+})
