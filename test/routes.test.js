@@ -68,3 +68,13 @@ test('DELETE /tasks/:id returns 204', async (t) => {
   await request('POST', '/tasks', { title: 'a' })
   assert.equal((await request('DELETE', '/tasks/1')).status, 204)
 })
+
+test('GET /tasks filters by query', async (t) => {
+  const request = await start(t)
+  await request('POST', '/tasks', { title: 'a', tags: ['x'] })
+  await request('POST', '/tasks', { title: 'b' })
+  assert.equal((await request('GET', '/tasks?tag=x')).body.length, 1)
+  assert.equal((await request('GET', '/tasks?done=false')).body.length, 2)
+  assert.equal((await request('GET', '/tasks?limit=1')).body.length, 1)
+  assert.equal((await request('GET', '/tasks?limit=0')).status, 400)
+})
