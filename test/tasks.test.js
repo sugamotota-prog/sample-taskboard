@@ -33,3 +33,14 @@ test('remove deletes the task', () => {
   store.remove(task.id)
   assert.equal(store.list().length, 0)
 })
+
+test('list filters by done and tag and applies limit', () => {
+  const store = createStore()
+  store.create({ title: 'a', tags: ['x'] })
+  const b = store.create({ title: 'b', tags: ['y'] })
+  store.update(b.id, { done: true })
+  store.create({ title: 'c', tags: ['x'] })
+  assert.equal(store.list({ done: true }).length, 1)
+  assert.equal(store.list({ tag: 'x' }).length, 2)
+  assert.equal(store.list({ limit: 1 }).length, 1)
+})
