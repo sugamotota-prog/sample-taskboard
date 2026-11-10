@@ -21,3 +21,10 @@ test('validateTags dedupes and limits tags', () => {
   assert.throws(() => v.validateTags(['1', '2', '3', '4', '5', '6']), { code: 'INVALID_TAGS' })
   assert.throws(() => v.validateTags('a'), { code: 'INVALID_TAGS' })
 })
+
+test('parseLimit defaults to 20 and checks the range', () => {
+  assert.equal(v.parseLimit(null), 20)
+  assert.equal(v.parseLimit('5'), 5)
+  assert.throws(() => v.parseLimit('0'), { code: 'INVALID_LIMIT' })
+  assert.throws(() => v.parseLimit('1.5'), { code: 'INVALID_LIMIT' })
+})
