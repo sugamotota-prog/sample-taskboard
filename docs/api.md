@@ -8,6 +8,12 @@
 | PATCH | /tasks/:id | `title` と `done` を更新 |
 | DELETE | /tasks/:id | タスクを削除 |
 
+## 一覧の絞り込み
+
+- `done=true|false`：完了状態で絞り込む
+- `tag=<名前>`：タグで絞り込む
+- `limit=<1〜100>`：件数の上限（既定は20）
+
 ## エラー
 
 | コード | ステータス |
